@@ -59,10 +59,12 @@ Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultra
    ```yaml
    wifi_ssid: "..."
    wifi_password: "..."
-   password: "..."        # OTA, fallback AP and web UI password
-   username: "..."        # web UI username
-   api_key: "..."         # 32-byte base64 key (ESPHome dashboard can generate one)
+   wifi_ap_password: "..."      # fallback hotspot "water-tank" password
+   web_user: "..."              # web UI username
+   web_pass: "..."              # web UI password
+   api_encryption_key: "..."    # 32-byte base64 key (ESPHome dashboard can generate one)
    ```
+   OTA updates are encrypted with the same API key, so no OTA password is needed.
 3. Compile and flash `watertank.yaml` from the ESPHome dashboard (USB the first time, OTA after that).
 4. Power the device (a 5 V barrel jack is recommended).
 5. Open `http://<device-ip>` (digest authentication), or adopt the device in Home Assistant.
@@ -106,7 +108,7 @@ The fast-drain check needs 5 minutes of samples after boot before it can trigger
 
 ## Upgrading from 1.6.x
 
-- Add `api_key` to `secrets.yaml`. The API key is no longer written inline.
+- Secrets were renamed: add `api_encryption_key`, `wifi_ap_password`, `web_user` and `web_pass` to `secrets.yaml`. OTA now uses the API encryption key instead of a password.
 - The web UI now uses **digest** authentication.
 - Calibration values are reset to the defaults once (1.6.x never saved them), so recalibrate after flashing.
 - Some Home Assistant entities are new or renamed: Tank Radius, Tank Length, Night Start, Night End, OLED Timeout, OLED Always On, Alert Melody, Buzzer Mute, Night Mode (Buzzer), Drain Rate, Test Alert Sound, Wake Display. The old **Buzzer** and **Sleep Mode (Buzzer)** switches have been removed and will show as unavailable, and you can delete them in Home Assistant.

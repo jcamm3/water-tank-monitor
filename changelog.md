@@ -24,7 +24,7 @@
 
 ### Changed
 - Physical calibration buttons need a 3–10 s hold.
-- API encryption key moved to `!secret api_key`. The web UI uses digest authentication.
+- Secrets renamed: `api_encryption_key`, `wifi_ap_password`, `web_user`, `web_pass`. OTA is encrypted with the API key instead of a password. The web UI uses digest authentication.
 - Logger level set to INFO so calibration events show in the logs.
 - Removed the fixed-tone "Buzzer" switch (use Test Alert Sound instead).
 - README, wiring table and docs now match the firmware.

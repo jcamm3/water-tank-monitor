@@ -75,7 +75,8 @@
 #      - NEW: OLED sleep timeout, "OLED Always On" switch, "Wake Display" button.
 #      - NEW: "Test Alert Sound" button (replaces fixed 1 kHz Buzzer switch).
 #      - CHANGE: Physical calibration buttons require a 3–10 s hold.
-#      - CHANGE: API encryption key moved to !secret api_key.
+#      - CHANGE: Secrets renamed (api_encryption_key, wifi_ap_password, web_user,
+#        web_pass); OTA uses API-key encryption instead of a password.
 #      - CHANGE: Logger level INFO so calibration events are visible.
 #      - DOCS: Corrected sensor units comment (mm), buzzer type, pin table.
 #    [v1.6.0] - 2025-06-17
@@ -134,11 +135,11 @@ logger:
 # === Remote API and OTA Update Support ===
 api:
   encryption:
-    key: !secret api_key
+    key: !secret api_encryption_key
 
 ota:
   - platform: esphome
-    password: !secret password
+    encryption:
 
 # === Wifi and Fallback Hotspot Configuration ===
 wifi:
@@ -146,7 +147,7 @@ wifi:
   password: !secret wifi_password
   ap:
     ssid: "water-tank"
-    password: !secret password
+    password: !secret wifi_ap_password
 
 captive_portal:
 
@@ -155,8 +156,8 @@ web_server:
   version: 3
   auth:
     type: digest
-    username: !secret username
-    password: !secret password
+    username: !secret web_user
+    password: !secret web_pass
   sorting_groups:
     - id: tank_values
       name: "Water Tank"
