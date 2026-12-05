@@ -1,17 +1,18 @@
 # Watertank Monitor
 
-ESPHome-based monitoring for cylindrical water tanks.
+ESPHome-based level monitoring for horizontal cylindrical water tanks.
 
 ## Features
 - A02YYUW ultrasonic depth sensor
-- OLED + Web interface
-- Calibratable tank geometry
-- Buzzer/LED alerts
+- OLED display and web interface
+- Calibratable tank geometry, saved across reboots
+- Low, high and fast-drain alerts with LED and buzzer
 - Home Assistant integration
 
 ## Project Files
-- [watertank_monitor.yaml](../.esphome/watertank_monitor.yaml)
+- [watertank.yaml](../.esphome/watertank.yaml)
+- [README (wiring, setup, calibration)](../README.md)
 - [Changelog](../changelog.md)
 
-## Wiring Diagram
-![Wiring](../assets/wiring-diagram.png)
+## Web Interface
+![Web interface](watertank_web_screenshot.png)

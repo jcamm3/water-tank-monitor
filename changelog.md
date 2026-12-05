@@ -1,11 +1,51 @@
 # Changelog
 
-## v1.6.0 - 2025-06-17
-- Alert LED blinking logic refined.
-- OLED timeout configurable.
-- Minor logic corrections.
+## v1.7.0 - 2026-12-05
 
-## v1.5.0 - 2025-06-16
-- Added runtime tank geometry config.
-- Buzzer alert logic added.
-- LED night mode implemented.
+### Fixed
+- The fast-drain alert now works. Drain rate is calculated from a rolling 5-minute volume history and shown as "Drain Rate (gal per 5 min)". In earlier versions it was always 0.
+- Buzzer melodies no longer block the main loop. The `delay()` calls inside a lambda were replaced with the RTTTL player. Before, an alert could stall Wi-Fi, the API and the web UI, and risk a watchdog reset.
+- The Melody Selector is now used. Before, Melody 1 always played.
+- Calibration, tank geometry, thresholds, blink speed and the night window are now saved across reboots.
+- Tank Radius and Tank Length now appear in the web UI and in Home Assistant. They were `internal`.
+- The usable fill height now follows calibration (the hard-coded 49 in was removed). It is capped at the tank diameter, so the volume math can't return NaN.
+- The blue LED no longer blinks during the LED night window.
+- Level no longer reads NaN for the first minute after boot.
+- The night window is ignored until SNTP time is valid.
+- Calibration rejects missing readings and inverted Empty/Full values.
+- The buzzer is no longer muted after every reboot (the old Sleep Mode used `ALWAYS_ON`).
+
+### Added
+- "Buzzer Mute" switch (silences all alert sounds) and "Night Mode (Buzzer)" switch (silences only during the night window).
+- Night Start / Night End hour sliders.
+- OLED sleep timeout, "OLED Always On" switch and "Wake Display" button. Alerts wake the display.
+- "Test Alert Sound" button.
+- `state_class` / `device_class` on sensors, so Home Assistant keeps long-term statistics.
+
+### Changed
+- Physical calibration buttons need a 3–10 s hold.
+- API encryption key moved to `!secret api_key`. The web UI uses digest authentication.
+- Logger level set to INFO so calibration events show in the logs.
+- Removed the fixed-tone "Buzzer" switch (use Test Alert Sound instead).
+- README, wiring table and docs now match the firmware.
+
+## v1.6.0 - 2025-06-17
+- Set the tank_state text sensor to internal to reduce Home Assistant entity clutter.
+
+## v1.5.0 - 2025-06-17
+- Moved the tank-level LED logic into its own script (`update_tank_leds`).
+
+## v1.4.0 - 2025-06-16
+- Added the LED night-mode window, blue LED alert blink and adjustable blink speed.
+
+## v1.3.0 - 2025-06-12
+- Added LED and buzzer night modes.
+
+## v1.2.0 - 2025-06-07
+- Added buzzer alert.
+
+## v1.1.0 - 2025-06-07
+- Added physical calibration buttons.
+
+## v1.0.0 - 2025-06-06
+- Initial release: ultrasonic tank monitor, web/OLED UI, runtime calibration.
