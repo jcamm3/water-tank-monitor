@@ -1,6 +1,20 @@
 # Changelog
 
-## v1.7.0 - 2026-12-05
+All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
+
+## v1.7.1 — 2026-12-06
+
+### Changed (shared layout for all jcamm3 ESPHome projects)
+- `watertank.yaml` moved from `.esphome/` to the repository root.
+- Fonts come from Google Fonts at compile time (Arimo replaces Arial), so no font files are needed.
+- Diagnostics are one identical **📊 System** block: Status, Restart, Uptime, Uptime (formatted), WiFi Signal, Internal Temperature, IP Address, Connected SSID, ESPHome Version.
+- File header, section names and web UI groups follow the shared layout; `secrets.example.yaml` lists the secrets.
+
+### Home Assistant entity changes
+- **Restart** is now a button. The old restart switch shows as unavailable and can be deleted.
+- **WiFi Signal** is new.
+
+## v1.7.0 — 2026-12-05
 
 ### Fixed
 - The fast-drain alert now works. Drain rate is calculated from a rolling 5-minute volume history and shown as "Drain Rate (gal per 5 min)". In earlier versions it was always 0.
@@ -29,23 +43,23 @@
 - Removed the fixed-tone "Buzzer" switch (use Test Alert Sound instead).
 - README, wiring table and docs now match the firmware.
 
-## v1.6.0 - 2025-06-17
+## v1.6.0 — 2025-06-17
 - Set the tank_state text sensor to internal to reduce Home Assistant entity clutter.
 
-## v1.5.0 - 2025-06-17
+## v1.5.0 — 2025-06-17
 - Moved the tank-level LED logic into its own script (`update_tank_leds`).
 
-## v1.4.0 - 2025-06-16
+## v1.4.0 — 2025-06-16
 - Added the LED night-mode window, blue LED alert blink and adjustable blink speed.
 
-## v1.3.0 - 2025-06-12
+## v1.3.0 — 2025-06-12
 - Added LED and buzzer night modes.
 
-## v1.2.0 - 2025-06-07
+## v1.2.0 — 2025-06-07
 - Added buzzer alert.
 
-## v1.1.0 - 2025-06-07
+## v1.1.0 — 2025-06-07
 - Added physical calibration buttons.
 
-## v1.0.0 - 2025-06-06
+## v1.0.0 — 2025-06-06
 - Initial release: ultrasonic tank monitor, web/OLED UI, runtime calibration.

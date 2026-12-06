@@ -2,7 +2,7 @@
 
 Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultrasonic sensor on a Seeed Studio XIAO ESP32-C6 running ESPHome. Tank geometry and calibration are adjustable at runtime and survive reboots. The device has an OLED display, LED level bar, buzzer alert melodies, a web interface and Home Assistant integration.
 
-**Current version:** 1.7.0 — see [changelog.md](changelog.md).
+**Version 1.7.1** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
 
 ## Features
 
@@ -54,22 +54,11 @@ Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultra
 
 ## Getting Started
 
-1. Copy everything in the `.esphome/` folder (`watertank.yaml`, `fonts/`, `images/`) into your Home Assistant `esphome/` config folder.
-2. Add these keys to your ESPHome `secrets.yaml`:
-   ```yaml
-   wifi_ssid: "..."
-   wifi_password: "..."
-   wifi_ap_password: "..."      # fallback hotspot "water-tank" password
-   web_user: "..."              # web UI username
-   web_pass: "..."              # web UI password
-   api_encryption_key: "..."    # 32-byte base64 key (ESPHome dashboard can generate one)
-   ```
-   OTA updates are encrypted with the same API key, so no OTA password is needed.
-3. Compile and flash `watertank.yaml` from the ESPHome dashboard (USB the first time, OTA after that).
-4. Power the device (a 5 V barrel jack is recommended).
-5. Open `http://<device-ip>` (digest authentication), or adopt the device in Home Assistant.
-6. Under **Config**, set **Tank Radius** and **Tank Length** in inches.
-7. Calibrate the device (see below).
+1. Copy `watertank.yaml` into your ESPHome config folder (`/config/esphome/` on Home Assistant). Fonts are downloaded from Google Fonts when it compiles, so nothing else is needed.
+2. Add the keys from [`secrets.example.yaml`](secrets.example.yaml) to your `secrets.yaml`.
+3. Install from the ESPHome dashboard (USB the first time, then over the air).
+4. Open `http://<device-ip>` (digest login with `web_user` / `web_pass`) or adopt the device in Home Assistant. If Wi-Fi fails, the device starts a fallback hotspot named **water-tank**.
+5. Under **⚙️ Settings**, set **Tank Radius** and **Tank Length** in inches, then calibrate (below).
 
 ## Calibration
 
@@ -116,5 +105,4 @@ The fast-drain check needs 5 minutes of samples after boot before it can trigger
 
 ## License
 
-MIT License
-© 2025 John Camm
+MIT — see [LICENSE](LICENSE). © 2025–2026 John Camm
