@@ -2,7 +2,7 @@
 
 Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultrasonic sensor on a Seeed Studio XIAO ESP32-C6 running ESPHome. Tank geometry and calibration are adjustable at runtime and survive reboots. The device has an OLED display, LED level bar, buzzer alert melodies, a web interface and Home Assistant integration.
 
-**Version 1.7.4** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
+**Version 1.7.5** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
 
 ## Features
 
