@@ -2,7 +2,7 @@
 
 Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultrasonic sensor on a Seeed Studio XIAO ESP32-C6 running ESPHome. Tank geometry and calibration are adjustable at runtime and survive reboots. The device has an OLED display, LED level bar, buzzer alert melodies, a web interface and Home Assistant integration.
 
-**Version 1.7.3** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
+**Version 1.7.4** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
 
 ## Features
 
@@ -97,7 +97,7 @@ The fast-drain check needs 5 minutes of samples after boot before it can trigger
 
 ## Upgrading from 1.6.x
 
-- Secrets were renamed: add `water_tank_monitor_api_key`, `wifi_ap_password`, `web_user` and `web_pass` to `secrets.yaml`. OTA now uses the API encryption key instead of a password.
+- Secrets were renamed: add `water_tank_monitor__encryption_key`, `wifi_ap_password`, `web_user` and `web_pass` to `secrets.yaml`. OTA now uses the API encryption key instead of a password.
 - The web UI now uses **digest** authentication.
 - Calibration values are reset to the defaults once (1.6.x never saved them), so recalibrate after flashing.
 - Some Home Assistant entities are new or renamed: Tank Radius, Tank Length, Night Start, Night End, OLED Timeout, OLED Always On, Alert Melody, Buzzer Mute, Night Mode (Buzzer), Drain Rate, Test Alert Sound, Wake Display. The old **Buzzer** and **Sleep Mode (Buzzer)** switches have been removed and will show as unavailable, and you can delete them in Home Assistant.

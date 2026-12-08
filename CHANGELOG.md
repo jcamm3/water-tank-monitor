@@ -2,6 +2,11 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.7.4 — 2026-12-08
+
+### Changed
+- Secrets use the names the ESPHome dashboard writes: `water_tank_monitor__encryption_key`.
+
 ## v1.7.3 — 2026-12-08
 
 ### Changed
