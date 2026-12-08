@@ -2,6 +2,11 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.7.3 — 2026-12-08
+
+### Changed
+- The API key comes from this device's own secret, `water_tank_monitor_api_key`, instead of the shared `api_encryption_key`. OTA updates are encrypted with the same key.
+
 ## v1.7.2 — 2026-12-08
 
 ### Changed
