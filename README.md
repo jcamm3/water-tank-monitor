@@ -1,8 +1,8 @@
-# Watertank Monitor
+# Water Tank Monitor
 
 Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultrasonic sensor on a Seeed Studio XIAO ESP32-C6 running ESPHome. Tank geometry and calibration are adjustable at runtime and survive reboots. The device has an OLED display, LED level bar, buzzer alert melodies, a web interface and Home Assistant integration.
 
-**Version 1.7.1** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
+**Version 1.7.2** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
 
 ## Features
 
@@ -54,8 +54,8 @@ Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultra
 
 ## Getting Started
 
-1. Copy `watertank.yaml` into your ESPHome config folder (`/config/esphome/` on Home Assistant). Fonts are downloaded from Google Fonts when it compiles, so nothing else is needed.
-2. Add the keys from [`secrets.example.yaml`](secrets.example.yaml) to your `secrets.yaml`.
+1. Copy `water-tank-monitor.yaml` into your ESPHome config folder (`/config/esphome/` on Home Assistant), and the shared files from [esphome-common](https://github.com/jcamm3/esphome-common) into its `common/` folder (once per Home Assistant). Fonts are downloaded from Google Fonts when it compiles.
+2. Add the keys from [`secrets.example.yaml`](secrets.example.yaml) to that Home Assistant's `secrets.yaml`.
 3. Install from the ESPHome dashboard (USB the first time, then over the air).
 4. Open `http://<device-ip>` (digest login with `web_user` / `web_pass`) or adopt the device in Home Assistant. If Wi-Fi fails, the device starts a fallback hotspot named **water-tank**.
 5. Under **⚙️ Settings**, set **Tank Radius** and **Tank Length** in inches, then calibrate (below).
