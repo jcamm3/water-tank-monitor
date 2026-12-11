@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water level monitor"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.7.9"
+    version: "1.8.0"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -122,18 +122,9 @@ packages:
 # === Web Server ===
 web_server:
   sorting_groups:
-    - id: tank_values
-      name: "Water Tank"
-      sorting_weight: -20
-    - id: tank_status
-      name: "Tank Status"
-      sorting_weight: -15
-    - id: config_settings
-      name: "Settings"
-      sorting_weight: 40
-    - id: alert_settings
-      name: "Alerts & Night Mode"
-      sorting_weight: -8
+    # Device groups, placed between the core groups from common/system.yaml
+    # (Measurements 10, Controls 20, Settings 30, Device 40, Board I/O 45, Diagnostics 50).
+    - { id: alerts, name: "Alerts", sorting_weight: 15 }
 
 # === Time ===
 time:
@@ -228,7 +219,7 @@ number:
     mode: box
     entity_category: config
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_settings
   - platform: template
     id: tank_length_number
     name: "Tank Length (in)"
@@ -243,7 +234,7 @@ number:
     mode: box
     entity_category: config
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_settings
 
   # --- Alert thresholds ---
   - platform: template
@@ -259,7 +250,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: alerts
   - platform: template
     id: high_water_slider
     name: "High Water Alert Threshold (%)"
@@ -273,7 +264,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: alerts
   - platform: template
     id: fast_drain_slider
     name: "Fast Drain Trigger (gal per 5 min)"
@@ -287,7 +278,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: alerts
 
   # --- LEDs / night window / display ---
   - platform: template
@@ -303,7 +294,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: alerts
   - platform: template
     id: night_start_hour
     name: "Night Start (hour)"
@@ -317,7 +308,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: common_device
   - platform: template
     id: night_end_hour
     name: "Night End (hour)"
@@ -331,7 +322,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: common_device
   - platform: template
     id: oled_timeout_min
     name: "OLED Timeout (min)"
@@ -372,7 +363,7 @@ binary_sensor:
     on_press:
       - script.execute: wake_display
     web_server:
-      sorting_group_id: tank_status
+      sorting_group_id: alerts
   - platform: template
     id: high_water_alert
     name: "High Water Alert"
@@ -384,7 +375,7 @@ binary_sensor:
     on_press:
       - script.execute: wake_display
     web_server:
-      sorting_group_id: tank_status
+      sorting_group_id: alerts
   - platform: template
     id: fast_drain_alert
     name: "Fast Drain Alert"
@@ -395,7 +386,7 @@ binary_sensor:
     on_press:
       - script.execute: wake_display
     web_server:
-      sorting_group_id: tank_status
+      sorting_group_id: alerts
 
   # Physical calibration buttons: hold 3–10 s to avoid accidental calibration
   - platform: gpio
@@ -460,7 +451,7 @@ button:
         - component.update: tank_capacity_gal
         - script.execute: wake_display
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_settings
   - platform: template
     id: calibrate_full_button
     name: "Calibrate Full"
@@ -484,7 +475,7 @@ button:
         - component.update: tank_capacity_gal
         - script.execute: wake_display
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_settings
   - platform: template
     name: "Test Alert Sound"
     icon: mdi:volume-high
@@ -492,7 +483,7 @@ button:
     on_press:
       - script.execute: play_selected_melody
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: alerts
   - platform: template
     name: "Wake Display"
     icon: mdi:monitor
@@ -722,7 +713,7 @@ select:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: alerts
 
 # === Sensors ===
 sensor:
@@ -740,7 +731,7 @@ sensor:
           send_first_at: 1
       - multiply: 0.0393701  # sensor reports mm ➝ inches
     web_server:
-      sorting_group_id: tank_values
+      sorting_group_id: common_measurements
 
   - platform: template
     id: tank_water_height
@@ -761,7 +752,8 @@ sensor:
     filters:
       - filter_out: nan
     web_server:
-      sorting_group_id: tank_values
+      sorting_group_id: common_measurements
+      sorting_weight: 3
 
   - platform: template
     id: tank_volume_gal
@@ -778,7 +770,8 @@ sensor:
     filters:
       - filter_out: nan
     web_server:
-      sorting_group_id: tank_values
+      sorting_group_id: common_measurements
+      sorting_weight: 2
 
   - platform: template
     id: tank_capacity_gal
@@ -796,7 +789,7 @@ sensor:
     filters:
       - filter_out: nan
     web_server:
-      sorting_group_id: tank_values
+      sorting_group_id: common_measurements
 
   - platform: template
     id: tank_level
@@ -820,7 +813,8 @@ sensor:
       then:
         - script.execute: update_tank_leds
     web_server:
-      sorting_group_id: tank_values
+      sorting_group_id: common_measurements
+      sorting_weight: 1
 
   # Published by the 60 s drain-rate interval (positive = draining, negative = filling)
   - platform: template
@@ -832,7 +826,8 @@ sensor:
     accuracy_decimals: 0
     update_interval: never
     web_server:
-      sorting_group_id: tank_status
+      sorting_group_id: common_measurements
+      sorting_weight: 4
 
 # === Switches ===
 switch:
@@ -862,7 +857,7 @@ switch:
     on_turn_off:
       - switch.turn_off: blue_led_switch
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: alerts
   - platform: template
     name: "Buzzer Mute"
     id: buzzer_mute
@@ -873,7 +868,7 @@ switch:
       - rtttl.stop:
           id: buzzer
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: alerts
   - platform: template
     name: "Night Mode (Buzzer)"
     id: buzzer_night_mode
@@ -881,7 +876,7 @@ switch:
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: common_device
   - platform: template
     name: "Night Mode (LEDs)"
     id: led_night_mode
@@ -891,7 +886,7 @@ switch:
     on_turn_off:
       - script.execute: update_tank_leds
     web_server:
-      sorting_group_id: alert_settings
+      sorting_group_id: common_device
   - platform: template
     name: "OLED Always On"
     id: oled_always_on
@@ -916,7 +911,7 @@ text_sensor:
       snprintf(buffer, sizeof(buffer), "%.1f in", id(empty_distance_in));
       return {buffer};
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_diagnostics
   - platform: template
     name: "Calibrated Full"
     id: calibrate_full_distance
@@ -928,7 +923,7 @@ text_sensor:
       snprintf(buffer, sizeof(buffer), "%.1f in", id(full_distance_in));
       return {buffer};
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_diagnostics
   - platform: template
     name: "Tank Status"
     id: tank_state
@@ -954,4 +949,4 @@ text_sensor:
       if (s.empty()) return {"OK"};
       return {s + " ALERT"};
     web_server:
-      sorting_group_id: tank_status
+      sorting_group_id: alerts
