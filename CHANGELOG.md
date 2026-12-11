@@ -2,6 +2,11 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.7.8 — 2026-12-11
+
+### Changed
+- Shorter device comment (the web page subtitle): `Water level monitor`.
+
 ## v1.7.7 — 2026-12-11
 
 ### Changed
