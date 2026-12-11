@@ -62,10 +62,10 @@
 esphome:
   name: "water-tank-monitor"
   friendly_name: "Water Tank Monitor"
-  comment: Water Level Monitor (XIAO ESP32-C6)
+  comment: "ui:tank Water Level Monitor (XIAO ESP32-C6)"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.7.5"
+    version: "1.7.6"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:

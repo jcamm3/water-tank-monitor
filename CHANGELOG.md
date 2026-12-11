@@ -2,6 +2,11 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.7.6 — 2026-12-11
+
+### Changed
+- Web page: uses the shared esphome-common page (`ui/`, esphome-common v1.3.0). `esphome: comment:` starts with `ui:tank`, which picks the device drawing.
+
 ## v1.7.5 — 2026-12-08
 
 ### Changed
