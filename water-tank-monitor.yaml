@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water Level Monitor (XIAO ESP32-C6)"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.7.6"
+    version: "1.7.7"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -123,19 +123,19 @@ packages:
 web_server:
   sorting_groups:
     - id: tank_values
-      name: "💧 Water Tank"
+      name: "Water Tank"
       sorting_weight: -20
     - id: tank_status
-      name: "🚦 Tank Status"
+      name: "Tank Status"
       sorting_weight: -15
     - id: config_settings
-      name: "⚙️ Settings"
+      name: "Settings"
       sorting_weight: 40
     - id: alert_settings
-      name: "🚨 Alerts & Night Mode"
+      name: "Alerts & Night Mode"
       sorting_weight: -8
     - id: status_settings
-      name: "🧊 Status"
+      name: "Status"
       sorting_weight: -5
 
 # === Time ===

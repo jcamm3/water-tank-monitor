@@ -2,6 +2,11 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.7.7 — 2026-12-11
+
+### Changed
+- Web page section headers have no emoji icons (for example `Settings` instead of `⚙️ Settings`), matching every jcamm3 ESPHome device.
+
 ## v1.7.6 — 2026-12-11
 
 ### Changed
