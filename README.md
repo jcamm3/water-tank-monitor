@@ -2,7 +2,7 @@
 
 Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultrasonic sensor on a Seeed Studio XIAO ESP32-C6 running ESPHome. Tank geometry and calibration are adjustable at runtime and survive reboots. The device has an OLED display, LED level bar, buzzer alert melodies, a web interface and Home Assistant integration.
 
-**Version 1.8.0** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
+**Version 1.9.0** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
 
 ## Features
 
@@ -83,17 +83,16 @@ When an alert is active:
 - The OLED wakes up.
 - The selected **Alert Melody** plays, then repeats after a 5-second gap.
 
-The buzzer stays silent when **Buzzer Mute** is on, or when **Night Mode (Buzzer)** is on and the time is inside the night window. **Test Alert Sound** plays the selected melody on demand.
+The buzzer stays silent when **Buzzer Mute** is on, or when **Night Mode** is on and the time is inside the night window. **Test Alert Sound** plays the selected melody on demand.
 
 The fast-drain check needs 5 minutes of samples after boot before it can trigger. **Drain Rate** is positive while the tank is draining and negative while it is filling.
 
 ## Night Mode and Display
 
 - **Night Start / Night End (hour)** set the night window, in half-hour steps. The default is 22:00–06:30, local time from SNTP. The window is ignored until the clock has synced.
-- **Night Mode (LEDs)** turns all LEDs off during the window.
-- **Night Mode (Buzzer)** silences the buzzer during the window.
+- **Night Mode** turns all LEDs off and silences the buzzer during the window.
 - **OLED Timeout (min)** turns the screen off after that many minutes. 0 means it never turns off.
-- **OLED Always On** overrides the timeout. **Wake Display** turns the screen back on. Alerts and calibration also wake it.
+- **Wake Display** turns the screen back on. Alerts and calibration also wake it.
 
 ## Upgrading from 1.6.x
 

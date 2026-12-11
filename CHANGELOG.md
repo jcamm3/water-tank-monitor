@@ -2,6 +2,17 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.9.0 — 2026-12-11
+
+### Changed
+- **Night Mode** replaces Night Mode (Buzzer) and Night Mode (LEDs): one switch for the night window.
+- Removed **OLED Always On** (same as OLED Timeout 0) and **Alert Summary** (the three alert sensors stay).
+- Tank Capacity and Distance to Water moved to Diagnostics.
+- Needs esphome-common v2.1.0.
+
+### Upgrading
+- Removed entities stay in Home Assistant as unavailable; delete them from the device page.
+
 ## v1.8.0 — 2026-12-11
 
 ### Changed
