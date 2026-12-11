@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water level monitor"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.7.8"
+    version: "1.7.9"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -134,9 +134,6 @@ web_server:
     - id: alert_settings
       name: "Alerts & Night Mode"
       sorting_weight: -8
-    - id: status_settings
-      name: "Status"
-      sorting_weight: -5
 
 # === Time ===
 time:
@@ -348,7 +345,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_device
 
 # === i2c / UART ===
 i2c:
@@ -502,7 +499,7 @@ button:
     on_press:
       - script.execute: wake_display
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_device
 
 # === Outputs ===
 output:
@@ -847,7 +844,7 @@ switch:
     inverted: true
     restore_mode: ALWAYS_ON
     web_server:
-      sorting_group_id: status_settings
+      sorting_group_id: common_device
   - platform: output
     name: "Blue LED"
     id: blue_led_switch
@@ -904,7 +901,7 @@ switch:
     on_turn_on:
       - script.execute: wake_display
     web_server:
-      sorting_group_id: config_settings
+      sorting_group_id: common_device
 
 # === Text Sensors ===
 text_sensor:

@@ -2,6 +2,11 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.7.9 — 2026-12-11
+
+### Changed
+- Web page groups follow the esphome-common layout (v1.5.0): device groups, then Settings, Device, System. Status LED, OLED Always On, Wake Display and OLED Timeout moved to the shared **Device** group; the Status group (only the Status LED) is removed.
+
 ## v1.7.8 — 2026-12-11
 
 ### Changed
