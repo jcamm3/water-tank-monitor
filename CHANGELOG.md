@@ -2,6 +2,11 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.11.0 — 2026-12-12
+
+### Added
+- **Power Switch** (esphome-common `power.yaml`), first row of Controls. Off: the alerts and Sensor Fault stay clear (no melody, no blue blink), the OLED, tank LEDs and Status LED go dark, and Tank Status shows "Paused"; readings keep updating. On: everything comes back as it was. Needs esphome-common v2.6.0 (`power.yaml`).
+
 ## v1.10.0 — 2026-12-12
 
 ### Added
