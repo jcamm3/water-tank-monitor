@@ -1,7 +1,7 @@
 #**************************************************************
 #  Project:           Water Tank Monitor
 #  Device/Board:      ESP32-C6 (Seeed Studio XIAO ESP32-C6)
-#  Version:           1.11.1
+#  Version:           1.12.0
 #  Author:            John Camm
 #  Last Updated:      2026-12-12
 #**************************************************************
@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water level monitor"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.11.1"
+    version: "1.12.0"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -221,7 +221,7 @@ number:
   # --- Tank geometry ---
   - platform: template
     id: tank_radius_number
-    name: "Tank Radius (in)"
+    name: "Tank Radius"
     icon: mdi:radius
     unit_of_measurement: "in"
     min_value: 10
@@ -236,7 +236,7 @@ number:
       sorting_group_id: common_settings
   - platform: template
     id: tank_length_number
-    name: "Tank Length (in)"
+    name: "Tank Length"
     icon: mdi:tape-measure
     unit_of_measurement: "in"
     min_value: 60
@@ -253,7 +253,7 @@ number:
   # --- Alert thresholds ---
   - platform: template
     id: low_water_slider
-    name: "Low Water Alert Threshold (%)"
+    name: "Low Water Level"
     icon: mdi:wave
     unit_of_measurement: "%"
     min_value: 1
@@ -267,7 +267,7 @@ number:
       sorting_group_id: common_settings
   - platform: template
     id: high_water_slider
-    name: "High Water Alert Threshold (%)"
+    name: "High Water Level"
     icon: mdi:waves
     unit_of_measurement: "%"
     min_value: 80
@@ -281,9 +281,9 @@ number:
       sorting_group_id: common_settings
   - platform: template
     id: fast_drain_slider
-    name: "Fast Drain Trigger (gal per 5 min)"
+    name: "Fast Drain Limit"
     icon: mdi:water-remove
-    unit_of_measurement: "gal"
+    unit_of_measurement: "gal/5 min"
     min_value: 10
     max_value: 200
     step: 5
@@ -311,7 +311,7 @@ number:
       sorting_group_id: common_settings
   - platform: template
     id: night_start_hour
-    name: "Night Start (hour)"
+    name: "Night Start"
     icon: mdi:weather-night
     unit_of_measurement: "h"
     min_value: 0
@@ -325,7 +325,7 @@ number:
       sorting_group_id: common_device
   - platform: template
     id: night_end_hour
-    name: "Night End (hour)"
+    name: "Night End"
     icon: mdi:weather-sunny
     unit_of_measurement: "h"
     min_value: 0
@@ -339,7 +339,7 @@ number:
       sorting_group_id: common_device
   - platform: template
     id: oled_timeout_min
-    name: "OLED Timeout (min)"
+    name: "OLED Timeout"
     icon: mdi:monitor-off
     unit_of_measurement: "min"
     min_value: 0
@@ -862,7 +862,7 @@ sensor:
 
   - platform: template
     id: tank_level
-    name: "Tank Full (%)"
+    name: "Tank Full"
     icon: mdi:water-percent
     unit_of_measurement: "%"
     state_class: measurement
@@ -888,9 +888,9 @@ sensor:
   # Published by the 60 s drain-rate interval (positive = draining, negative = filling)
   - platform: template
     id: drain_rate_gal
-    name: "Drain Rate (gal per 5 min)"
+    name: "Drain Rate"
     icon: mdi:water-minus
-    unit_of_measurement: "gal"
+    unit_of_measurement: "gal/5 min"
     state_class: measurement
     accuracy_decimals: 0
     update_interval: never

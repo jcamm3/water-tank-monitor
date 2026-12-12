@@ -2,6 +2,14 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.12.0 — 2026-12-12
+
+### Changed
+- Shorter entity names, so they fit on one line on the web page and in Home Assistant. Units move out of the names into the unit shown beside the value. Tank Full (%) → **Tank Full**; Drain Rate (gal per 5 min) → **Drain Rate** (unit gal/5 min); Low Water Alert Threshold (%) → **Low Water Level**; High Water Alert Threshold (%) → **High Water Level**; Fast Drain Trigger (gal per 5 min) → **Fast Drain Limit** (unit gal/5 min); Tank Radius (in) → **Tank Radius**; Tank Length (in) → **Tank Length**; Night Start (hour) → **Night Start**; Night End (hour) → **Night End**; OLED Timeout (min) → **OLED Timeout**.
+
+### Upgrading
+- Each renamed entity appears in Home Assistant as a new entity. Give it the old entity's ID (delete the old one first) to keep its history and every automation and dashboard that uses it. A reading whose unit changed (Drain Rate, Fast Drain Limit) may raise a statistics notice in Home Assistant about the unit; accept the new unit there.
+
 ## v1.11.1 — 2026-12-12
 
 ### Changed

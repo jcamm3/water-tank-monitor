@@ -2,7 +2,7 @@
 
 Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultrasonic sensor on a Seeed Studio XIAO ESP32-C6 running ESPHome. Tank geometry and calibration are adjustable at runtime and survive reboots. The device has an OLED display, LED level bar, buzzer alert melodies, a web interface and Home Assistant integration.
 
-**Version 1.11.1** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
+**Version 1.12.0** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
 
 ## Features
 
@@ -64,7 +64,7 @@ Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultra
 
 - **Calibrate Empty**: with the tank empty (or at the lowest level you want to call 0 %), press the web button or hold the physical Empty button for 3–10 s. This saves the sensor-to-water distance as the empty reference.
 - **Calibrate Full**: at the maximum fill level, do the same with the Full button.
-- The usable fill height is *Empty − Full*, capped at the tank diameter. **Tank Capacity** and **Tank Full (%)** are calculated against that usable height.
+- The usable fill height is *Empty − Full*, capped at the tank diameter. **Tank Capacity** and **Tank Full** are calculated against that usable height.
 - The firmware rejects a calibration if there is no sensor reading, or if Empty would end up above Full (or Full below Empty). The values are saved to flash.
 
 Defaults before calibration: Empty = 52 in, Full = 3 in, radius = 26 in, length = 120 in.
@@ -73,8 +73,8 @@ Defaults before calibration: Empty = 52 in, Full = 3 in, radius = 26 in, length 
 
 | Alert       | Trigger                                                          |
 |-------------|------------------------------------------------------------------|
-| Low water   | Level below **Low Water Alert Threshold (%)** (default 10 %)      |
-| High water  | Level above **High Water Alert Threshold (%)** (default 98 %)     |
+| Low water   | Level below **Low Water Level** (default 10 %)      |
+| High water  | Level above **High Water Level** (default 98 %)     |
 | Fast drain  | Volume dropped by more than **Fast Drain Trigger** gallons in the last 5 minutes (default 50) |
 
 When an alert is active:
@@ -89,9 +89,9 @@ The fast-drain check needs 5 minutes of samples after boot before it can trigger
 
 ## Night Mode and Display
 
-- **Night Start / Night End (hour)** set the night window, in half-hour steps. The default is 22:00–06:30, local time from SNTP. The window is ignored until the clock has synced.
+- **Night Start / Night End** set the night window, in half-hour steps. The default is 22:00–06:30, local time from SNTP. The window is ignored until the clock has synced.
 - **Night Mode** turns all LEDs off and silences the buzzer during the window.
-- **OLED Timeout (min)** turns the screen off after that many minutes. 0 means it never turns off.
+- **OLED Timeout** turns the screen off after that many minutes. 0 means it never turns off.
 - **Wake Display** turns the screen back on. Alerts and calibration also wake it.
 
 ## Upgrading from 1.6.x
