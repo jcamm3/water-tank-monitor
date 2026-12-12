@@ -2,6 +2,11 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.11.1 — 2026-12-12
+
+### Changed
+- Web page: Low Water Alert Threshold, High Water Alert Threshold, Fast Drain Trigger and Blue LED Blink Speed moved from Alerts to **Settings**; Test Alert Sound, Alert Melody, Blue LED Alert Mode, Alert Sounds moved from Alerts to **Device**. The Alerts group now holds only the alerts themselves (on/off).
+
 ## v1.11.0 — 2026-12-12
 
 ### Added

@@ -1,7 +1,7 @@
 #**************************************************************
 #  Project:           Water Tank Monitor
 #  Device/Board:      ESP32-C6 (Seeed Studio XIAO ESP32-C6)
-#  Version:           1.11.0
+#  Version:           1.11.1
 #  Author:            John Camm
 #  Last Updated:      2026-12-12
 #**************************************************************
@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water level monitor"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.11.0"
+    version: "1.11.1"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -264,7 +264,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alerts
+      sorting_group_id: common_settings
   - platform: template
     id: high_water_slider
     name: "High Water Alert Threshold (%)"
@@ -278,7 +278,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alerts
+      sorting_group_id: common_settings
   - platform: template
     id: fast_drain_slider
     name: "Fast Drain Trigger (gal per 5 min)"
@@ -292,7 +292,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alerts
+      sorting_group_id: common_settings
 
   # --- LEDs / night window / display ---
   - platform: template
@@ -308,7 +308,7 @@ number:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alerts
+      sorting_group_id: common_settings
   - platform: template
     id: night_start_hour
     name: "Night Start (hour)"
@@ -518,7 +518,7 @@ button:
     on_press:
       - script.execute: play_selected_melody
     web_server:
-      sorting_group_id: alerts
+      sorting_group_id: common_device
   - platform: template
     name: "Wake Display"
     icon: mdi:monitor
@@ -780,7 +780,7 @@ select:
     restore_value: true
     entity_category: config
     web_server:
-      sorting_group_id: alerts
+      sorting_group_id: common_device
 
 # === Sensors ===
 sensor:
@@ -926,7 +926,7 @@ switch:
     on_turn_off:
       - switch.turn_off: blue_led_switch
     web_server:
-      sorting_group_id: alerts
+      sorting_group_id: common_device
   # On = alerts sound the buzzer (the fleet-wide name; replaces Buzzer Mute,
   # which was on = silent). Off stops any melody that is playing.
   - platform: template
@@ -940,7 +940,7 @@ switch:
       - rtttl.stop:
           id: buzzer
     web_server:
-      sorting_group_id: alerts
+      sorting_group_id: common_device
   - platform: template
     name: "Night Mode"
     id: night_mode
