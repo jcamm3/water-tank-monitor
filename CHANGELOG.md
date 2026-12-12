@@ -2,6 +2,18 @@
 
 All notable changes to the Watertank Monitor. The version matches `project: version` in the YAML.
 
+## v1.10.0 — 2026-12-12
+
+### Added
+- **Sensor Fault** (problem) in Alerts: on when the A02YYUW has given no reading for 30 s. Sounds the alert melody, wakes the display, and Tank Status shows "Sensor Fault".
+- `rtttl_play` action: Home Assistant can play any RTTTL tune on the buzzer.
+
+### Changed
+- **Alert Sounds** replaces Buzzer Mute, the same name as the other devices. On = alerts sound (Buzzer Mute was on = silent). It starts on.
+
+### Upgrading
+- Buzzer Mute stays in Home Assistant as unavailable; delete it, and update any automation that used it.
+
 ## v1.9.0 — 2026-12-11
 
 ### Changed

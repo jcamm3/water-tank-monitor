@@ -2,7 +2,7 @@
 
 Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultrasonic sensor on a Seeed Studio XIAO ESP32-C6 running ESPHome. Tank geometry and calibration are adjustable at runtime and survive reboots. The device has an OLED display, LED level bar, buzzer alert melodies, a web interface and Home Assistant integration.
 
-**Version 1.9.0** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
+**Version 1.10.0** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
 
 ## Features
 
@@ -83,7 +83,7 @@ When an alert is active:
 - The OLED wakes up.
 - The selected **Alert Melody** plays, then repeats after a 5-second gap.
 
-The buzzer stays silent when **Buzzer Mute** is on, or when **Night Mode** is on and the time is inside the night window. **Test Alert Sound** plays the selected melody on demand.
+The buzzer stays silent when **Alert Sounds** is off, or when **Night Mode** is on and the time is inside the night window. **Test Alert Sound** plays the selected melody on demand.
 
 The fast-drain check needs 5 minutes of samples after boot before it can trigger. **Drain Rate** is positive while the tank is draining and negative while it is filling.
 

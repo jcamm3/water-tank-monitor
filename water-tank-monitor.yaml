@@ -1,9 +1,9 @@
 #**************************************************************
 #  Project:           Water Tank Monitor
 #  Device/Board:      ESP32-C6 (Seeed Studio XIAO ESP32-C6)
-#  Version:           1.7.5
+#  Version:           1.10.0
 #  Author:            John Camm
-#  Last Updated:      2026-12-08
+#  Last Updated:      2026-12-12
 #**************************************************************
 #  DESCRIPTION
 #    Monitors a horizontal cylindrical water tank with an A02YYUW
@@ -49,7 +49,7 @@
 #    - Set tank radius/length in the web UI or Home Assistant (values persist).
 #    - Calibrate with the physical buttons (hold 3–10 s) or the web buttons.
 #      Empty = sensor-to-water distance with tank empty; Full = at max fill.
-#    - "Buzzer Mute" silences all alert sounds.
+#    - "Alert Sounds" off silences all alert sounds.
 #    - "Night Mode" silences the buzzer and darkens the LEDs only during
 #      the Night Start → Night End window.
 #    - "OLED Timeout (min)" turns the screen off after inactivity (0 = never).
@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water level monitor"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.9.0"
+    version: "1.10.0"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -99,6 +99,15 @@ logger:
 api:
   encryption:
     key: !secret water_tank_monitor__encryption_key
+  actions:
+    # Lets Home Assistant play any RTTTL tune on the buzzer.
+    - action: rtttl_play
+      variables:
+        song_str: string
+      then:
+        - rtttl.play:
+            id: buzzer
+            rtttl: !lambda 'return song_str;'
 
 ota:
   - platform: esphome
@@ -138,6 +147,10 @@ time:
 
 # === Global Variables ===
 globals:
+  - id: distance_last_ok_ms     # millis() of the last good A02YYUW reading (0 = none yet)
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
   # Calibration (persisted to flash)
   - id: empty_distance_in
     type: float
@@ -387,6 +400,23 @@ binary_sensor:
       - script.execute: wake_display
     web_server:
       sorting_group_id: alerts
+  # The A02YYUW distance sensor has given no reading for 30 s (unplugged, broken
+  # wire, or the sensor face fouled), so the tank readings are stale.
+  - platform: template
+    id: sensor_fault
+    name: "Sensor Fault"
+    icon: mdi:alert-circle-outline
+    device_class: problem
+    lambda: |-
+      uint32_t last = id(distance_last_ok_ms);
+      return millis() > 30000 && (last == 0 || millis() - last > 30000);
+    on_press:
+      - logger.log:
+          level: WARN
+          format: "Sensor fault: no distance reading for 30 s"
+      - script.execute: wake_display
+    web_server:
+      sorting_group_id: alerts
 
   # Physical calibration buttons: hold 3–10 s to avoid accidental calibration
   - platform: gpio
@@ -525,7 +555,7 @@ interval:
   - interval: 10s
     then:
       - lambda: |-
-          bool alert = id(low_water_alert).state || id(high_water_alert).state || id(fast_drain_alert).state;
+          bool alert = id(low_water_alert).state || id(high_water_alert).state || id(fast_drain_alert).state || id(sensor_fault).state;
           float timeout_min = id(oled_timeout_min).state;
           if (alert || std::isnan(timeout_min) || timeout_min <= 0) {
             id(oled_last_wake_ms) = millis();
@@ -547,9 +577,9 @@ interval:
           condition:
             and:
               - lambda: |-
-                  bool alert = id(low_water_alert).state || id(high_water_alert).state || id(fast_drain_alert).state;
+                  bool alert = id(low_water_alert).state || id(high_water_alert).state || id(fast_drain_alert).state || id(sensor_fault).state;
                   bool night_quiet = id(night_mode).state && id(is_night_time)();
-                  return alert && !id(buzzer_mute).state && !night_quiet;
+                  return alert && id(alert_sounds).state && !night_quiet;
               - not:
                   rtttl.is_playing:
                     id: buzzer
@@ -580,7 +610,7 @@ interval:
       - if:
           condition:
             lambda: |-
-              bool alert = id(low_water_alert).state || id(high_water_alert).state || id(fast_drain_alert).state;
+              bool alert = id(low_water_alert).state || id(high_water_alert).state || id(fast_drain_alert).state || id(sensor_fault).state;
               bool night_dark = id(night_mode).state && id(is_night_time)();
               return id(blue_led_alert_mode).state && alert && !night_dark;
           then:
@@ -667,7 +697,7 @@ script:
           if (p >= 25.0f) id(led_yellow_1).turn_on(); else id(led_yellow_1).turn_off();
           if (p >= 50.0f) id(led_yellow_2).turn_on(); else id(led_yellow_2).turn_off();
           if (p >= 75.0f) id(led_green).turn_on();    else id(led_green).turn_off();
-          bool alert = id(low_water_alert).state || id(high_water_alert).state || id(fast_drain_alert).state;
+          bool alert = id(low_water_alert).state || id(high_water_alert).state || id(fast_drain_alert).state || id(sensor_fault).state;
           if (id(blue_led_alert_mode).state && !alert) {
             id(blue_led_switch).turn_on();   // steady blue = OK (alerts blink via interval)
           }
@@ -724,6 +754,8 @@ sensor:
     unit_of_measurement: "in"
     state_class: measurement
     accuracy_decimals: 1
+    on_raw_value:
+      - lambda: 'if (!std::isnan(x)) id(distance_last_ok_ms) = millis();'
     filters:
       - median:
           window_size: 5
@@ -858,13 +890,16 @@ switch:
       - switch.turn_off: blue_led_switch
     web_server:
       sorting_group_id: alerts
+  # On = alerts sound the buzzer (the fleet-wide name; replaces Buzzer Mute,
+  # which was on = silent). Off stops any melody that is playing.
   - platform: template
-    name: "Buzzer Mute"
-    id: buzzer_mute
-    icon: mdi:volume-off
+    name: "Alert Sounds"
+    id: alert_sounds
+    icon: mdi:volume-high
     optimistic: true
-    restore_mode: RESTORE_DEFAULT_OFF
-    on_turn_on:
+    restore_mode: RESTORE_DEFAULT_ON
+    entity_category: config
+    on_turn_off:
       - rtttl.stop:
           id: buzzer
     web_server:
@@ -913,6 +948,7 @@ text_sensor:
     internal: true
     update_interval: 2s
     lambda: |-
+      if (id(sensor_fault).state) return {"Sensor Fault"};
       if (!id(tank_level).has_state()) return {"--"};
       if (id(low_water_alert).state) return {"Low"};
       if (id(high_water_alert).state) return {"High"};
