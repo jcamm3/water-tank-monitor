@@ -1,7 +1,7 @@
 #**************************************************************
 #  Project:           Water Tank Monitor
 #  Device/Board:      ESP32-C6 (Seeed Studio XIAO ESP32-C6)
-#  Version:           1.12.0
+#  Version:           1.12.1
 #  Author:            John Camm
 #  Last Updated:      2026-12-12
 #**************************************************************
@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water level monitor"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.12.0"
+    version: "1.12.1"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -92,7 +92,6 @@ esp32:
 
 # === Logging ===
 logger:
-  level: INFO
   hardware_uart: USB_SERIAL_JTAG
 
 # === Home Assistant API and OTA ===
