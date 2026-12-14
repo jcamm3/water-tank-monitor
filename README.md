@@ -4,6 +4,8 @@ Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultra
 
 **Version 1.12.0** · [Changelog](CHANGELOG.md) · Requires ESPHome 2026.9 or newer
 
+![Web page (example readings)](docs/web-ui.png)
+
 ## Features
 
 - A02YYUW (SEN0311) waterproof ultrasonic sensor (UART, 3–450 cm range)
