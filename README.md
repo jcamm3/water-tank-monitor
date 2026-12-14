@@ -6,6 +6,8 @@ Monitors the water level in a horizontal cylindrical tank using an A02YYUW ultra
 
 ![Web page (example readings)](docs/web-ui.png)
 
+**How to use it:** see the [how-to guide](docs/HOWTO.md) for the web page, settings, alerts and troubleshooting.
+
 ## Features
 
 - A02YYUW (SEN0311) waterproof ultrasonic sensor (UART, 3–450 cm range)
