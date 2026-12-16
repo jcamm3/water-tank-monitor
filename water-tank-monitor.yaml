@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water level monitor"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.12.1"
+    version: "1.12.2"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -105,7 +105,7 @@ api:
         song_str: string
       then:
         - rtttl.play:
-            id: buzzer
+            id: rtttl_buzzer
             rtttl: !lambda 'return song_str;'
 
 ota:
@@ -549,7 +549,7 @@ output:
 
 # === Buzzer (non-blocking melody player) ===
 rtttl:
-  id: buzzer
+  id: rtttl_buzzer
   output: buzzer_pwm
   gain: 60%
 
@@ -590,7 +590,7 @@ interval:
                   return alert && id(alert_sounds).state && !night_quiet;
               - not:
                   rtttl.is_playing:
-                    id: buzzer
+                    id: rtttl_buzzer
           then:
             - script.execute: play_selected_melody
 
@@ -652,7 +652,6 @@ display:
     i2c_id: bus_a
     id: oled_display
     auto_clear_enabled: true
-    show_test_card: false
     update_interval: never   # redrawn by the 10 s page interval
     pages:
       - id: page1
@@ -699,7 +698,7 @@ script:
             id(power_saved_pending) = true;
           }
       - rtttl.stop:
-          id: buzzer
+          id: rtttl_buzzer
       - switch.turn_off: onboard_led
       - switch.turn_off: blue_led_switch
       - script.execute: update_tank_leds
@@ -748,12 +747,12 @@ script:
           then:
             # Melody 2: two-tone alarm (A / C), 6 pairs
             - rtttl.play:
-                id: buzzer
+                id: rtttl_buzzer
                 rtttl: 'alarm:d=8,o=5,b=150:a6,c,a6,c,a6,c,a6,c,a6,c,a6,c'
           else:
             # Melody 1: rising C-major scale
             - rtttl.play:
-                id: buzzer
+                id: rtttl_buzzer
                 rtttl: 'scale:d=8,o=5,b=150:c,d,e,f,g,a,b,c6'
 
   - id: wake_display
@@ -937,7 +936,7 @@ switch:
     entity_category: config
     on_turn_off:
       - rtttl.stop:
-          id: buzzer
+          id: rtttl_buzzer
     web_server:
       sorting_group_id: common_device
   - platform: template
