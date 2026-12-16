@@ -65,7 +65,7 @@ esphome:
   comment: "ui:tank Water level monitor"
   project:
     name: "jcamm3.water-tank-monitor"
-    version: "1.12.2"
+    version: "1.12.3"
   platformio_options:
     board_upload.maximum_size: 4194304
   on_boot:
@@ -127,6 +127,7 @@ packages:
   web_ui: !include common/web_ui.yaml
   system: !include common/system.yaml
   power: !include common/power.yaml
+  time: !include common/time.yaml       # SNTP clock, id sntp_time
 
 # === Web Server ===
 web_server:
@@ -134,16 +135,6 @@ web_server:
     # Device groups, placed between the core groups from common/system.yaml
     # (Measurements 10, Controls 20, Settings 30, Device 40, Board I/O 45, Diagnostics 50).
     - { id: alerts, name: "Alerts", sorting_weight: 15 }
-
-# === Time ===
-time:
-  - platform: sntp
-    id: sntp_time
-    timezone: America/New_York
-    servers:
-      - 0.pool.ntp.org
-      - 1.pool.ntp.org
-      - 2.pool.ntp.org
 
 # === Global Variables ===
 globals:
